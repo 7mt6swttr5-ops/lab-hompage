@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OO Laboratory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Arial", "Malgun Gothic", sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background-color: #f7f9fc;
+        }
+
+        header {
+            background: #0d2b52;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav h1 {
+            font-size: 24px;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #a9c9ff;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(13, 43, 82, 0.8), rgba(13, 43, 82, 0.8)),
+                        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #ffffff;
+            color: #0d2b52;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero .btn:hover {
+            background: #dfeaff;
+        }
+
+        section {
+            padding: 70px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 32px;
+            color: #0d2b52;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #153d6f;
+        }
+
+        .about-box, .contact-box {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .people-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .person {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .person img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .pub-item {
+            background: white;
+            padding: 20px;
+            border-left: 6px solid #0d2b52;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        }
+
+        .pub-item strong {
+            color: #0d2b52;
+        }
+
+        footer {
+            background: #0d2b52;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <h1>OO Laboratory</h1>
+        <ul>
+            <li><a href="#about">소개</a></li>
+            <li><a href="#research">연구분야</a></li>
+            <li><a href="#people">구성원</a></li>
+            <li><a href="#publications">논문</a></li>
+            <li><a href="#contact">연락처</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Welcome to OO Laboratory</h2>
+        <p>
+            세종대학교 OO 연구실은 원자력 계통 해석, 중대사고 해석,
+            SMR 안전성 평가 및 열수력 거동 연구를 수행하고 있습니다.
+        </p>
+        <a href="#about" class="btn">연구실 소개 보기</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <h2>연구실 소개</h2>
+        <div class="about-box">
+            <p>
+                OO Laboratory는 원자력 시스템의 안전성 해석과 모델링을 중심으로 연구를 수행합니다.
+                주요 관심 분야는 SMR 안전성, MELCOR 기반 중대사고 해석, 열수력 시스템 해석,
+                원전 사고 시나리오 평가 등입니다.
+            </p>
+            <br>
+            <p>
+                본 연구실은 이론적 모델링과 수치해석을 기반으로 실제 원전 시스템의 거동을 예측하고,
+                안전성 향상을 위한 해석 기법을 연구합니다.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="research">
+    <div class="container">
+        <h2>연구 분야</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>SMR Safety Analysis</h3>
+                <p>소형모듈원전(SMR)의 안전계통 및 사고 시나리오 해석</p>
+            </div>
+            <div class="card">
+                <h3>Severe Accident Analysis</h3>
+                <p>MELCOR 등을 활용한 중대사고 진행 및 노심 손상 거동 분석</p>
+            </div>
+            <div class="card">
+                <h3>Thermal-Hydraulics</h3>
+                <p>열수력 계통 해석 및 과도 상태 거동 평가</p>
+            </div>
+            <div class="card">
+                <h3>System Modeling</h3>
+                <p>원전 계통 및 안전해석을 위한 수치 모델 구축과 검증</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="people">
+    <div class="container">
+        <h2>구성원</h2>
+        <div class="people-list">
+            <div class="person">
+                <img src="https://via.placeholder.com/100" alt="교수님 사진">
+                <h3>홍길동 교수</h3>
+                <p>Professor</p>
+                <p>example@university.ac.kr</p>
+            </div>
+            <div class="person">
+                <img src="https://via.placeholder.com/100" alt="학생 사진">
+                <h3>김OO</h3>
+                <p>Ph.D. Student</p>
+                <p>연구분야: SMR 안전성</p>
+            </div>
+            <div class="person">
+                <img src="https://via.placeholder.com/100" alt="학생 사진">
+                <h3>이OO</h3>
+                <p>M.S. Student</p>
+                <p>연구분야: MELCOR 해석</p>
+            </div>
+            <div class="person">
+                <img src="https://via.placeholder.com/100" alt="학생 사진">
+                <h3>박OO</h3>
+                <p>Undergraduate Researcher</p>
+                <p>연구분야: 열수력 모델링</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="publications">
+    <div class="container">
+        <h2>논문 및 성과</h2>
+        <div class="pub-list">
+            <div class="pub-item">
+                <strong>2025</strong> 홍길동 외, "Severe Accident Analysis of i-SMR using MELCOR", Journal of Nuclear Engineering
+            </div>
+            <div class="pub-item">
+                <strong>2024</strong> 김OO 외, "Thermal-Hydraulic Behavior in Integral SMR Systems", Nuclear Technology
+            </div>
+            <div class="pub-item">
+                <strong>2024</strong> 이OO 외, "Modeling Parameters in Reactor Safety Simulations", Annals of Nuclear Energy
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>연락처</h2>
+        <div class="contact-box">
+            <p><strong>주소:</strong> 서울특별시 광진구 세종대학교 OO관 OO호</p>
+            <p><strong>전화:</strong> 02-0000-0000</p>
+            <p><strong>이메일:</strong> lab@sejong.ac.kr</p>
+            <p><strong>문의:</strong> 연구 및 대학원 진학 관련 문의를 환영합니다.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 OO Laboratory. All Rights Reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
